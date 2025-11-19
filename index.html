@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: none;
+            padding: 20px;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* Landing Page */
+        #landing {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #c71585 100%);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: gradientShift 10s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .lock-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .lock-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: #ff1493;
+        }
+
+        .lock-container h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: #c71585;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .lock-container p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        #codeInput {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.3em;
+            text-align: center;
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        #codeInput:focus {
+            outline: none;
+            border-color: #ff1493;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.3);
+        }
+
+        .enter-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #ff1493, #c71585);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+        }
+
+        .error {
+            color: #ff1493;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Welcome Page */
+        #welcome {
+            background-image: url('images/bg1.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #welcome::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(3px);
+        }
+
+        .welcome-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            color: #c71585;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .welcome-content p {
+            font-size: 1.5em;
+            color: #ff1493;
+            margin-bottom: 40px;
+        }
+
+        .continue-btn {
+            padding: 20px 50px;
+            font-size: 1.4em;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #c71585;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.35);
+        }
+
+        .continue-btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.55);
+        }
+
+        #main {
+    background-image: url('images/bg2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    flex-direction: column;
+    padding: 40px 20px;
+
+    /* Makes the page fill entire screen on all phones */
+    min-height: 100vh;
+}
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: #c71585;
+            font-style: italic;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .nav-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #c71585;
+        }
+
+        /* Content Page */
+        .content-page {
+            background: white;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* Birthday Message */
+        .birthday-message {
+            white-space: pre-line;
+            line-height: 2;
+            color: #444;
+        }
+
+        /* Gallery BG */
+        #gallery {
+            background-image: url('images/bg2.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        #gallery::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(3px);
+            z-index: 0;
+        }
+
+        #gallery .content-page {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery-photo {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: .3s;
+        }
+
+        .gallery-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-photo:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        /* Applies only to the birthday message container */
+#birthday .content-page {
+    position: relative;
+    background: rgba(255, 255, 255, 0.85); 
+    overflow: hidden;
+}
+
+/* Faded image behind the text */
+#birthday .content-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/bg4.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.25;  /* fade level */
+    z-index: 0;
+}
+
+.song-list {
+        list-style: none;
+    }
+
+    .song-item {
+        background: linear-gradient(135deg, #fff0f5, #ffe4e9);
+        padding: 20px;
+        margin-bottom: 15px;
+        border-radius: 15px;
+        border-left: 5px solid #ffd700;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+    .song-item:hover {
+        transform: translateX(10px);
+        box-shadow: 0 5px 20px rgba(255, 105, 180, 0.2);
+        background: linear-gradient(135deg, #ffe4e9, #ffd4dc);
+    }
+
+    .song-title {
+        font-weight: 600;
+        color: #c71585;
+        font-size: 1.2em;
+        margin-bottom: 5px;
+    }
+
+    .song-artist {
+        color: #666;
+        font-style: italic;
+    }
+
+    .note-section {
+        background: linear-gradient(135deg, #fff5f7, #ffe4e9);
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        border-left: 5px solid #ff1493;
+    }
+
+    .note-section h3 {
+        font-family: 'Playfair Display', serif;
+        color: #c71585;
+        font-size: 1.8em;
+        margin-bottom: 20px;
+        font-style: italic;
+    }
+
+    .note-section p {
+        line-height: 1.8;
+        color: #444;
+        font-size: 1.1em;
+    }
+
+
+/* Makes all text appear above the faded image */
+#birthday .content-page * {
+    position: relative;
+    z-index: 1;
+}
+
+        @media (max-width: 600px) {
+    #main .header h1 {
+        font-size: 2.2em;
+    }
+
+    .nav-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .nav-card {
+        padding: 25px;
+    }
+}
+
+    </style>
+
+</head>
+<body>
+
+<!-- Landing Page -->
+<div id="landing" class="page active">
+    <div class="lock-container">
+        <div class="lock-icon">🔒</div>
+        <h1>Enter Secret Code</h1>
+        <p>Enter the code to unlock your surprise</p>
+        <input type="password" id="codeInput" placeholder="" maxlength="6">
+        <button class="enter-btn" onclick="checkCode()">Enter</button>
+        <p class="error" id="error"></p>
+    </div>
+</div>
+
+<!-- Welcome Page -->
+<div id="welcome" class="page">
+    <div class="welcome-content">
+        <h1>Welcome My Lover</h1>
+        <p>Enjoy Your Stay ❤</p>
+        <button class="continue-btn" onclick="showPage('main')">Continue</button>
+    </div>
+</div>
+
+<!-- Main Page -->
+<div id="main" class="page">
+    <div class="header">
+        <h1>For My Martha ❤</h1>
+    </div>
+
+    <div class="nav-grid">
+        <div class="nav-card birthday" onclick="showPage('birthday')">
+            <div class="icon">🎂</div>
+            <h2>Birthday Message</h2>
+        </div>
+        <div class="nav-card songs" onclick="showPage('songs')">
+            <div class="icon">🎵</div>
+            <h2>songs</h2>
+        </div>
+        <div class="nav-card notes" onclick="showPage('notes')">
+            <div class="icon">💌</div>
+            <h2>Love Notes</h2>
+        </div>
+        <div class="nav-card gallery" onclick="showPage('gallery')">
+            <div class="icon">📷</div>
+            <h2>gallary</h2>
+        </div>
+    </div>
+</div>
+
+<!-- Birthday Page -->
+<div id="birthday" class="page">
+    <div class="content-page">
+        <button class="back-btn" onclick="showPage('main')">← Back</button>
+        <h1>To My Martha</h1>
+
+        <h2 style="text-align:center;color:#ff1493;font-family:'Playfair Display',serif;font-style:italic;margin-bottom:30px;">
+            My Peace, My Fire, My Burning Desire ❤
+        </h2>
+
+        <div class="birthday-message">
+I don't even know where to start when it comes to you. From the very first time we talked, something about you changed everything for me. You make ordinary days feel special, and somehow, just hearing from you can turn a bad day into a soft, calm one.
+
+You have this rare mix of strength, beauty, and peace that I can’t get over. The way you look, the way you speak, how gentle you are – it’s all etched in me. I still remember the first time you called me baby – my heart almost jumped out of my chest. And every time you call me Pookie, I swear my whole body melts a little. You don’t even realize how deeply you move me.
+
+You say things no one’s ever said to me, and I hold on to those words like they’re carved into my soul. I’ll carry them with me till my last breath, till my memory fades – and even then, it’ll still be you in my last thought.
+
+You smell like warmth, you feel like home, and your eyes… God, your eyes. I could look into them forever and still not get enough. Every moment with you stays in my head – your laugh, your voice, your touch.
+
+You make me want to be better, love harder, and live softer. You make me feel seen, wanted, and alive in a way I can’t explain. You make me want to pick things for you – dresses, colors, styles – like I’m part of your world in the tiniest ways.
+
+You’re thoughtful, beautiful, and effortlessly everything I didn’t know I needed. You make me feel things I can’t explain, and truthfully… I don’t ever want to stop feeling them.
+
+Sometimes I still can’t believe how lucky I am to have met you. It feels like the universe paused for a second just to make sure our paths crossed. It’s safe to say we’re interlinked, you’re my interlink.
+
+So, on your special day, I just want you to know how much you mean to me. You deserve all the softness, all the love, all the peace this world can offer – and I’ll spend every day hoping I can give you even a small piece of that.
+
+Happy Birthday, my love.
+
+Thank you for being my calm, my chaos, my everything. ❤
+        </div>
+    </div>
+</div>
+
+<!-- Songs Page -->
+<div id="songs" class="page">
+    <div class="content-page">
+        <button class="back-btn" onclick="showPage('main')">← Back</button>
+        <h1>Songs That Remind Me of You</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 20px; font-style: italic;">Click on any song to search for it on YouTube 🎵</p>
+        <ul class="song-list">
+            <li class="song-item" onclick="searchYouTube('We fell in love in October girl in red')"><div class="song-title">We Fell In Love In October 🍂</div><div class="song-artist">Girl In Red</div></li>
+            <li class="song-item" onclick="searchYouTube('Tonight Summer Walker')"><div class="song-title">Tonight</div><div class="song-artist">Summer Walker</div></li>
+            <li class="song-item" onclick="searchYouTube('The Machine Reed Wonder Aurora Olivia')"><div class="song-title">The Machine</div><div class="song-artist">Reed Wonder ft. Aurora Olivia</div></li>
+            <li class="song-item" onclick="searchYouTube('Who Told You Drake J Cole')"><div class="song-title">Who Told You</div><div class="song-artist">Drake ft. J. Cole</div></li>
+            <li class="song-item" onclick="searchYouTube('Melt Kehlani')"><div class="song-title">Melt</div><div class="song-artist">Kehlani</div></li>
+            <li class="song-item" onclick="searchYouTube('Been Like This Doja Cat')"><div class="song-title">Been Like This</div><div class="song-artist">Doja Cat</div></li>
+            <li class="song-item" onclick="searchYouTube('Older Isabel LaRosa')"><div class="song-title">Older</div><div class="song-artist">Isabel LaRosa</div></li>
+            <li class="song-item" onclick="searchYouTube('Finesse Drake')"><div class="song-title">Finesse</div><div class="song-artist">Drake</div></li>
+            <li class="song-item" onclick="searchYouTube('Stay Gabzy')"><div class="song-title">Stay</div><div class="song-artist">Gabzy</div></li>
+            <li class="song-item" onclick="searchYouTube('Feel It Jacquees')"><div class="song-title">Feel It</div><div class="song-artist">Jacquees</div></li>
+            <li class="song-item" onclick="searchYouTube('You Jacquees')"><div class="song-title">You</div><div class="song-artist">Jacquees</div></li>
+            <li class="song-item" onclick="searchYouTube('Heavy The Marias')"><div class="song-title">Heavy</div><div class="song-artist">The Marias</div></li>
+            <li class="song-item" onclick="searchYouTube('Pink Matter Frank Ocean')"><div class="song-title">Pink Matter</div><div class="song-artist">Frank Ocean</div></li>
+            <li class="song-item" onclick="searchYouTube('One of the Girls The Weeknd')"><div class="song-title">One of the Girls</div><div class="song-artist">The Weeknd</div></li>
+            <li class="song-item" onclick="searchYouTube('Say It Tory Lanez')"><div class="song-title">Say It</div><div class="song-artist">Tory Lanez</div></li>
+            <li class="song-item" onclick="searchYouTube('Come Over Gabzy')"><div class="song-title">Come Over</div><div class="song-artist">Gabzy</div></li>
+            <li class="song-item" onclick="searchYouTube('Poison Brent Faiyaz')"><div class="song-title">Poison</div><div class="song-artist">Brent Faiyaz</div></li>
+            <li class="song-item" onclick="searchYouTube('Teenage Fever Drake')"><div class="song-title">Teenage Fever</div><div class="song-artist">Drake</div></li>
+            <li class="song-item" onclick="searchYouTube('Whos Jacquees')"><div class="song-title">Who's</div><div class="song-artist">Jacquees</div></li>
+            <li class="song-item" onclick="searchYouTube('One Night Only Sonder')"><div class="song-title">One Night Only</div><div class="song-artist">Sonder</div></li>
+            <li class="song-item" onclick="searchYouTube('In For It 11:11 music group')"><div class="song-title">In For It</div><div class="song-artist">11:11 Music Group</div></li>
+            <li class="song-item" onclick="searchYouTube('Tumblr Girls 11:11 music group')"><div class="song-title">Tumblr Girls</div><div class="song-artist">11:11 Music Group</div></li>
+            <li class="song-item" onclick="searchYouTube('Eyes Dont Lie Isabel LaRosa')"><div class="song-title">Eyes Don't Lie</div><div class="song-artist">Isabel LaRosa</div></li>
+            <li class="song-item" onclick="searchYouTube('Better Khalid')"><div class="song-title">Better</div><div class="song-artist">Khalid</div></li>
+            <li class="song-item" onclick="searchYouTube('Marvins Room Drake')"><div class="song-title">Marvin's Room</div><div class="song-artist">Drake</div></li>
+            <li class="song-item" onclick="searchYouTube('Cry Cigarettes After Sex')"><div class="song-title">Cry</div><div class="song-artist">Cigarettes After Sex</div></li>
+            <li class="song-item" onclick="searchYouTube('All Mine Brent Faiyaz')"><div class="song-title">All Mine</div><div class="song-artist">Brent Faiyaz</div></li>
+            <li class="song-item" onclick="searchYouTube('Qui Tayc')"><div class="song-title">Qui</div><div class="song-artist">Tayc</div></li>
+            <li class="song-item" onclick="searchYouTube('Im Yours Isabel LaRosa')"><div class="song-title">I'm Yours</div><div class="song-artist">Isabel LaRosa</div></li>
+            <li class="song-item" onclick="searchYouTube('Glimpse of Us Joji')"><div class="song-title">Glimpse of Us</div><div class="song-artist">Joji</div></li>
+            <li class="song-item" onclick="searchYouTube('Gum Body Burna Boy Jorja Smith')"><div class="song-title">Gum Body</div><div class="song-artist">Burna Boy ft. Jorja Smith</div></li>
+            <li class="song-item" onclick="searchYouTube('Coffee Odeal')"><div class="song-title">Coffee</div><div class="song-artist">Odeal</div></li>
+            <li class="song-item" onclick="searchYouTube('4 Nothin Gabzy Malvitto')"><div class="song-title">4 Nothin</div><div class="song-artist">Gabzy ft. Malvitto</div></li>
+            <li class="song-item" onclick="searchYouTube('Those Eyes New West')"><div class="song-title">Those Eyes</div><div class="song-artist">New West</div></li>
+        </ul>
+    </div>
+</div>
+
+
+<!-- Notes Page -->
+<div id="notes" class="page">
+    <div class="content-page">
+        <button class="back-btn" onclick="showPage('main')">← Back</button>
+        <h1>Things I Love About You</h1>
+        
+        <div class="note-section">
+            <h3>What I Love About You</h3>
+            <p>I love your smile, the way it lights up everything around you. I love your laugh – it's like music I never want to stop hearing. I love how thoughtful you are, how you remember the little things. I love your strength, your gentleness, your warmth. I love the way you make me feel safe and understood. I love how you see the world, how you dream, how you love. I love everything about you, Martha.</p>
+        </div>
+
+        <div class="note-section">
+            <h3>Always Remember</h3>
+            <p>Please remember to eat well, my love. Take care of yourself the way you take care of others. Rest when you need to. Be gentle with yourself. You deserve all the care and love in the world. And never forget – you're mine, and I'm yours. Forever. ❤</p>
+        </div>
+
+        <div class="note-section">
+            <h3>You Are...</h3>
+            <p>You are my peace in chaos, my calm in the storm. You are the reason I believe in something more. You are beautiful, inside and out. You are loved, deeply and completely. You are mine, and that makes me the luckiest person alive.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Gallery Page -->
+<div id="gallery" class="page">
+    <div class="content-page">
+        <button class="back-btn" onclick="showPage('main')">← Back</button>
+
+        <h1>gallary of the most beautiful lady</h1>
+
+        <p style="text-align:center;color:#666;margin-bottom:20px;">
+            You’re perfect ❤
+        </p>
+
+        <div class="gallery-grid">
+            <div class="gallery-photo"><img src="images/im,age1.jpg"></div>
+            <div class="gallery-photo"><img src="images/image2.jpg"></div>
+            <div class="gallery-photo"><img src="images/image3.jpg"></div>
+            <div class="gallery-photo"><img src="images/image4.jpg"></div>
+            <div class="gallery-photo"><img src="images/image5.jpg"></div>
+            <div class="gallery-photo"><img src="images/image6.jpg"></div>
+            <div class="gallery-photo"><img src="images/image7.jpg"></div>
+            <div class="gallery-photo"><img src="images/image8.jpg"></div>
+            <div class="gallery-photo"><img src="images/image9.jpg"></div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // NEW PASSWORD
+    const CORRECT_PASSWORD = "Pookie";  
+
+    function checkCode() {
+        const input = document.getElementById('codeInput').value.trim();
+        const error = document.getElementById('error');
+
+        if (input.toLowerCase() === CORRECT_PASSWORD.toLowerCase()) {
+            error.textContent = "";
+            showPage('welcome');
+        } else {
+            error.textContent = "Incorrect password. Try again!";
+        }
+    }
+
+    document.getElementById('codeInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            checkCode();
+        }
+    });
+
+    function searchYouTube(query) {
+        const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+        window.open(url, '_blank');
+    }
+    
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
